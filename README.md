@@ -1,76 +1,31 @@
-# tp-scaffold
+# 💻 Simulador de Sistema Operativo Distribuido
 
-Esta es una plantilla de proyecto diseñada para generar un TP de Sistemas
-Operativos de la UTN FRBA.
+**Implementación en C de un sistema distribuido: planificación de procesos (VRR), paginación de memoria y file system.**
 
-## Dependencias
+![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
+![Bash](https://img.shields.io/badge/GNU%20Bash-4EAA25?style=for-the-badge&logo=GNU%20Bash&logoColor=white)
+![Sockets](https://img.shields.io/badge/Network-Sockets-blue?style=for-the-badge)
 
-Para poder compilar y ejecutar el proyecto, es necesario tener instalada la
-biblioteca [so-commons-library] de la cátedra:
+## 📌 Sobre el Proyecto
 
-```bash
-git clone https://github.com/sisoputnfrba/so-commons-library
-cd so-commons-library
-make debug
-make install
-```
+Este proyecto es la simulación de un sistema operativo distribuido desarrollado enteramente en lenguaje **C** para entornos **Linux**. Su objetivo es modelar el comportamiento interno de un SO real, coordinando múltiples módulos a través de comunicación en red (Sockets TCP/IP) para gestionar recursos compartidos, sincronizar hilos y administrar el hardware simulado.
 
-## Compilación
+El desarrollo está enfocado en aplicar conceptos avanzados de arquitectura de sistemas, priorizando el manejo seguro de memoria dinámica, la prevención de *deadlocks* y la concurrencia.
 
-Cada módulo del proyecto se compila de forma independiente a través de un
-archivo `makefile`. Para compilar un módulo, es necesario ejecutar el comando
-`make` desde la carpeta correspondiente.
+## 🏗️ Módulos de la Arquitectura
 
-El ejecutable resultante se guardará en la carpeta `bin` del módulo.
+El sistema está dividido en cuatro módulos independientes que interactúan entre sí:
 
-## Importar desde Visual Studio Code
+* **Kernel:** Encargado de la coordinación global. Implementa algoritmos de planificación de corto plazo (FIFO, Round Robin y Virtual Round Robin) y administra los recursos compartidos del sistema atendiendo peticiones concurrentes de entrada/salida.
+* **CPU:** Simula el ciclo de instrucción (Fetch, Decode, Execute, Check Interrupt). Incluye una **MMU** para la traducción de direcciones lógicas a físicas y una **TLB** (Translation Lookaside Buffer) con algoritmos de reemplazo FIFO/LRU para optimizar el acceso a memoria.
+* **Memoria:** Implementa un esquema de **Paginación Simple** administrando el espacio de usuario y las tablas de páginas de cada proceso, resolviendo peticiones de lectura/escritura y redimensionamiento dinámico.
+* **Interfaces de I/O (DialFS):** Gestiona la interacción con dispositivos simulados, destacando la implementación de **DialFS**, un sistema de archivos propio basado en asignación contigua de bloques con capacidad de compactación y manejo de metadatos.
 
-Para importar el workspace, debemos abrir el archivo `tp.code-workspace` desde
-la interfaz o ejecutando el siguiente comando desde la carpeta raíz del
-repositorio:
+## ⚙️ Habilidades y Características Técnicas
 
-```bash
-code tp.code-workspace
-```
-
-## Checkpoint
-
-Para cada checkpoint de control obligatorio, se debe crear un tag en el
-repositorio con el siguiente formato:
-
-```
-checkpoint-{número}
-```
-
-Donde `{número}` es el número del checkpoint.
-
-Para crear un tag y subirlo al repositorio, podemos utilizar los siguientes
-comandos:
-
-```bash
-git tag -a checkpoint-{número} -m "Checkpoint {número}"
-git push origin checkpoint-{número}
-```
-
-Asegúrense de que el código compila y cumple con los requisitos del checkpoint
-antes de subir el tag.
-
-## Entrega
-
-Para desplegar el proyecto en una máquina Ubuntu Server, podemos utilizar el
-script [so-deploy] de la cátedra:
-
-```bash
-git clone https://github.com/sisoputnfrba/so-deploy.git
-cd so-deploy
-./deploy.sh -r=release -p=utils -p=kernel -p=cpu -p=memoria -p=entradasalida "tp-{año}-{cuatri}-{grupo}"
-```
-
-El mismo se encargará de instalar las Commons, clonar el repositorio del grupo
-y compilar el proyecto en la máquina remota.
-
-Ante cualquier duda, podés consultar la documentación en el repositorio de
-[so-deploy], o utilizar el comando `./deploy.sh -h`.
-
-[so-commons-library]: https://github.com/sisoputnfrba/so-commons-library
-[so-deploy]: https://github.com/sisoputnfrba/so-deploy
+* **Concurrencia y Sincronización:** Uso intensivo de *pthreads*, semáforos y *mutex* para coordinar el acceso a recursos críticos y evitar condiciones de carrera.
+* **Comunicación Inter-Proceso (IPC):** Desarrollo de un protocolo de mensajería propio mediante Sockets para la serialización y transmisión de Contextos de Ejecución (PCB) entre módulos.
+* **Manejo de Memoria Dinámica:** Asignación y liberación manual de memoria (`malloc`/`free`), testeado estrictamente con **Valgrind** para asegurar un entorno libre de fugas de memoria.
+* **Entorno de Desarrollo:** Workspace configurado para Visual Studio Code (`tp.code-workspace`) y control de versiones mediante hitos (tags) en Git.
